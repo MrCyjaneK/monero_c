@@ -14,24 +14,17 @@ all: simplybs $(if $(HOST),sbs-build-$(HOST),)
 
 .PHONY: simplybs sbs-build-% sbs-cleanup
 
+
 sbs-cleanup:
-	@rm -rf simplybs/_
-	@rm -rf simplybs/_native
-	@rm -rf _native
-	@rm -rf *-*-*
-	@rm -rf simplybs/.buildlib/*_*/work
-	@rm -rf simplybs/.buildlib/*_*/staging
-	@rm -rf simplybs/.buildlib/source
+	echo "sbs-cleanup is a no-op!"
+	echo "We use global simplybs cache in ~/.cache/simplybs as well as ~/.local/share/simplybs"
+	exit 1
 
 simplybs:
-	git clone https://github.com/mrcyjanek/simplybs || true
-	cd simplybs && git fetch -a
-	cd simplybs && git checkout $(SIMPLYBS_HASH) --force
-	cd simplybs && git reset --hard
+	echo "simplybs is a no-op!"
+	echo "Please install simplybs distribution to ~/.local/share/simplybs/repo"
 
 sbs-build-%:
-	# cd simplybs && env SIMPLYBS_ENV_NATIVE_DIR=$(PWD)/_native SIMPLYBS_ENV_DIR=$(PWD)/$* go run . -cleanup
-	cd simplybs && env SIMPLYBS_NATIVE_ENV_DIR=$(PWD)/_native SIMPLYBS_ENV_DIR=$(PWD)/$* go run . -host $* -package $(PACKAGES) -build
-	cd simplybs && rm -rf $(PWD)/$*
-	cd simplybs && env SIMPLYBS_NATIVE_ENV_DIR=$(PWD)/_native SIMPLYBS_ENV_DIR=$(PWD)/$* go run . -host $* -package $(PACKAGES) -extract
-	env HOST=$* ./gen_toolchain.cmake.sh $*/share/toolchain.cmake
+	cd ~/.local/share/simplybs/repo && go run . -host $* -package $(PACKAGES) -build
+	cd ~/.local/share/simplybs/repo && go run . -host $* -package $(PACKAGES) -extract
+	env HOST=$* ./gen_toolchain.cmake.sh /opt/_/$*/share/toolchain.cmake

@@ -71,18 +71,18 @@ pushd contrib/depends
     env PATH="$PATH" make "$NPROC" HOST="$HOST_ABI" BOOST_VERSION="${sbs_BOOST_VERSION}"
 popd
 # source contrib/depends/_native/_source_me
-source ./contrib/depends/_native/_source_me_export@native____
-source ./contrib/depends/_native/_source_me_export@native__
+source /opt/_/native/_source_me_export@native____
+source /opt/_/native/_source_me_export@native__
 # source ./contrib/depends/$HOST_ABI/_source_me_export@rust-std
-export PREFIX="$(pwd)/contrib/depends/$HOST_ABI"
+export PREFIX="/opt/_/$HOST_ABI"
 export HOST="$HOST_ABI"
 export TARGET="$HOST_ABI"
-export HOME="$(pwd)/contrib/depends/_native/home/user"
+export HOME="/opt/_/native/home/user"
 
-export PATH="$(pwd)/contrib/depends/_native/bin/:$(pwd)/contrib/depends/_native/_/bin"
+export PATH="/opt/_/native/bin/:/opt/_/native/_/bin"
 
 pushd contrib/depends
-    env HOST=$HOST_ABI ./gen_toolchain.cmake.sh $HOST_ABI/share/toolchain.cmake
+    env HOST=$HOST_ABI ./gen_toolchain.cmake.sh /opt/_/$HOST_ABI/share/toolchain.cmake
 popd
 # source contrib/depends/$HOST_ABI/_source_me
 
@@ -106,7 +106,7 @@ do
             fi
         fi
         pushd build/${HOST_ABI}_${OUTPUT_MODE}
-            cmake -DCMAKE_TOOLCHAIN_FILE=$PWD/../../../contrib/depends/${HOST_ABI}/share/toolchain.cmake $EXTRA_CMAKE_FLAGS -DMONERO_FLAVOR=$repo -DCMAKE_BUILD_TYPE=Debug -DHOST_ABI=${HOST_ABI} -DOUTPUT_MODE=${OUTPUT_MODE} ../..
+            cmake -DCMAKE_TOOLCHAIN_FILE=/opt/_/${HOST_ABI}/share/toolchain.cmake $EXTRA_CMAKE_FLAGS -DMONERO_FLAVOR=$repo -DCMAKE_BUILD_TYPE=Debug -DHOST_ABI=${HOST_ABI} -DOUTPUT_MODE=${OUTPUT_MODE} ../..
             make $NPROC
         popd
     popd
