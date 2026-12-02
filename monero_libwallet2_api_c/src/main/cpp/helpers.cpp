@@ -78,9 +78,8 @@ void library_init() {
 }
 
 const char* vectorToString(const std::vector<std::string>& vec, const std::string separator) {
-    // Check if the vector is empty
     if (vec.empty()) {
-        return "";
+        return strdup("");
     }
 
     // Concatenate all strings in the vector
@@ -90,12 +89,7 @@ const char* vectorToString(const std::vector<std::string>& vec, const std::strin
         result += separator;
     }
     result += vec.back();  // Append the last string without the separator
-
-    std::string str = result;
-    const std::string::size_type size = str.size();
-    char *buffer = new char[size + 1];   //we need extra char for NUL
-    memcpy(buffer, str.c_str(), size + 1);
-    return buffer;
+    return strdup(result.c_str());
 }
 
 const char* vectorToString(const std::vector<uint32_t>& vec, const std::string separator) {
@@ -193,17 +187,14 @@ const char* vectorToString(const std::vector<std::set<uint32_t>>& vec, const std
     }
     oss << "}";
     std::string str = oss.str();
-    const std::string::size_type size = str.size();
-    char *buffer = new char[size + 1];   //we need extra char for NUL
-    memcpy(buffer, str.c_str(), size + 1);
-    return buffer;
+    return strdup(str.c_str());
 }
 
 // Function to convert std::set<uint32_t> to a string
 const char* vectorToString(const std::set<uint32_t>& intSet, const std::string separator) {
     // Check if the set is empty
     if (intSet.empty()) {
-        return "";
+        return strdup("");
     }
 
     // Use a stringstream to concatenate elements with commas
@@ -215,10 +206,7 @@ const char* vectorToString(const std::set<uint32_t>& intSet, const std::string s
     }
 
     std::string str = oss.str();
-    const std::string::size_type size = str.size();
-    char *buffer = new char[size + 1];   //we need extra char for NUL
-    memcpy(buffer, str.c_str(), size + 1);
-    return buffer;
+    return strdup(str.c_str());
 }
 
 std::set<std::string> splitString(const std::string& str, const std::string& delim) {
