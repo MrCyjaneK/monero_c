@@ -11,7 +11,6 @@ skip the part when we have to store
 things to file to encode them later.
 Now we are fully in memory
 ---
- .gitmodules                             |   4 +
  CMakeLists.txt                          |   5 +
  external/CMakeLists.txt                 |   1 +
  external/bc-ur                          |   1 +
@@ -25,21 +24,9 @@ Now we are fully in memory
  src/wallet/api/wallet2_api.h            |  12 +-
  src/wallet/wallet2.cpp                  |  86 +++++--
  src/wallet/wallet2.h                    |   3 +
- 14 files changed, 479 insertions(+), 21 deletions(-)
- create mode 160000 external/bc-ur
+ 13 files changed, 475 insertions(+), 21 deletions(-)
+ create mode 120000 external/bc-ur
 
-diff --git a/.gitmodules b/.gitmodules
-index 088e5dba2..d641e29da 100644
---- a/.gitmodules
-+++ b/.gitmodules
-@@ -40,3 +40,7 @@
- [submodule "external/Catch2"]
- 	path = external/Catch2
- 	url = https://github.com/catchorg/Catch2
-+[submodule "external/bc-ur"]
-+	path = external/bc-ur
-+	url = https://github.com/MrCyjaneK/bc-ur
-+	branch = misc
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index 2a8ef789f..8212a6593 100755
 --- a/CMakeLists.txt
@@ -82,12 +69,13 @@ index 83c90e843..c5f3f46ce 100755
  add_subdirectory(fmt)
  add_subdirectory(date EXCLUDE_FROM_ALL)
 diff --git a/external/bc-ur b/external/bc-ur
-new file mode 160000
-index 000000000..d82e7c753
+new file mode 120000
+index 000000000..5b1ae3743
 --- /dev/null
 +++ b/external/bc-ur
 @@ -0,0 +1 @@
-+Subproject commit d82e7c753e710b8000706dc3383b498438795208
++../../third_party/bc-ur
+\ No newline at end of file
 diff --git a/src/wallet/CMakeLists.txt b/src/wallet/CMakeLists.txt
 index 1460dc3fa..448700528 100755
 --- a/src/wallet/CMakeLists.txt

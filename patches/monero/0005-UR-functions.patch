@@ -19,7 +19,6 @@ Things broken in the commit
   later. However (considering the purpose
   of this patch) it is not a dealbreaker.
 ---
- .gitmodules                             |   4 +
  CMakeLists.txt                          |   4 +-
  external/CMakeLists.txt                 |   1 +
  external/bc-ur                          |   1 +
@@ -34,21 +33,9 @@ Things broken in the commit
  src/wallet/api/wallet2_api.h            |  22 +-
  src/wallet/wallet2.cpp                  | 141 +++++++----
  src/wallet/wallet2.h                    |   3 +
- 15 files changed, 518 insertions(+), 56 deletions(-)
- create mode 160000 external/bc-ur
+ 14 files changed, 514 insertions(+), 56 deletions(-)
+ create mode 120000 external/bc-ur
 
-diff --git a/.gitmodules b/.gitmodules
-index 1c28e307e..120d63c6a 100644
---- a/.gitmodules
-+++ b/.gitmodules
-@@ -12,3 +12,7 @@
- 	path = external/supercop
- 	url = https://github.com/monero-project/supercop
- 	branch = monero
-+[submodule "external/bc-ur"]
-+	path = external/bc-ur
-+	url = https://github.com/MrCyjaneK/bc-ur
-+	branch = misc
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index 51ff12b5e..4b7273bf2 100644
 --- a/CMakeLists.txt
@@ -70,7 +57,7 @@ index 51ff12b5e..4b7273bf2 100644
 +#    check_submodule(external/bc-ur)
      check_submodule(external/rapidjson)
      check_submodule(external/trezor-common)
-     check_submodule(external/randomx)
+     # check_submodule(external/randomx)
 diff --git a/external/CMakeLists.txt b/external/CMakeLists.txt
 index 5bdd5d9b4..bcdb03b7a 100644
 --- a/external/CMakeLists.txt
@@ -82,12 +69,13 @@ index 5bdd5d9b4..bcdb03b7a 100644
 +add_subdirectory(bc-ur)
  add_subdirectory(randomx EXCLUDE_FROM_ALL)
 diff --git a/external/bc-ur b/external/bc-ur
-new file mode 160000
-index 000000000..d82e7c753
+new file mode 120000
+index 000000000..5b1ae3743
 --- /dev/null
 +++ b/external/bc-ur
 @@ -0,0 +1 @@
-+Subproject commit d82e7c753e710b8000706dc3383b498438795208
++../../third_party/bc-ur
+\ No newline at end of file
 diff --git a/src/device/device_ledger.cpp b/src/device/device_ledger.cpp
 index 6dde4a564..7e4be6347 100644
 --- a/src/device/device_ledger.cpp
