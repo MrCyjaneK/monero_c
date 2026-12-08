@@ -31,18 +31,22 @@ fi
 
 set -e
 cd $repo
+
+# These paths are already checked out by `git submodule update --recursive`.
+# The patches replace that gitlink with a symlink, and git am cannot rmdir
+# a non-empty submodule directory.
+case "$repo" in
+    monero)  rm -rf external/randomx ;;
+    wownero) rm -rf external/randomwow ;;
+    zano)    rm -rf src/gui/qt-daemon/layout ;;
+esac
+
 git am -3 --whitespace=fix --reject ../patches/$repo/*.patch
-if [[ "$repo" == "wownero" ]];
-then
-    pushd external/randomwow
-        git remote set-url origin https://github.com/mrcyjanek/randomwow.git
-    popd
-fi
 
 git submodule init
 git submodule update --init --recursive --force
 
-find . -name "*.S" -o -name "*.s" -type f | while read -r file; do
+find -L . -name "*.S" -o -name "*.s" -type f | while read -r file; do
     if ! grep -q "\.note\.GNU-stack" "$file"; then
         echo "Adding conditional .note.GNU-stack section to: $file"
         echo "" >> "$file"

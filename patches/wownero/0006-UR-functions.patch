@@ -19,7 +19,6 @@ Things broken in the commit
   later. However (considering the purpose
   of this patch) it is not a dealbreaker.
 ---
- .gitmodules                             |   5 +-
  CMakeLists.txt                          |   4 +-
  contrib/depends/hosts/darwin.mk         |   2 +-
  contrib/depends/toolchain.cmake.in      |   2 +-
@@ -35,21 +34,8 @@ Things broken in the commit
  src/wallet/api/wallet2_api.h            |  22 +-
  src/wallet/wallet2.cpp                  | 141 +++++++----
  src/wallet/wallet2.h                    |   3 +
- 16 files changed, 520 insertions(+), 60 deletions(-)
+ 15 files changed, 516 insertions(+), 59 deletions(-)
 
-diff --git a/.gitmodules b/.gitmodules
-index 98a0af1ab..c1c0d385d 100644
---- a/.gitmodules
-+++ b/.gitmodules
-@@ -15,4 +15,7 @@
- 	path = external/randomwow
- 	url = https://codeberg.org/wownero/RandomWOW
-         branch = 1.2.1-wow
--
-+[submodule "external/bc-ur"]
-+	path = external/bc-ur
-+	url = https://github.com/MrCyjaneK/bc-ur
-+	branch = misc
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index c8edf7a45..c439e5300 100644
 --- a/CMakeLists.txt
@@ -1023,12 +1009,13 @@ index a1d939a5a..e309cec5e 100644
      bool import_key_images(signed_tx_set & signed_tx, size_t offset=0, bool only_selected_transfers=false);
      crypto::public_key get_tx_pub_key_from_received_outs(const tools::wallet2::transfer_details &td) const;
 diff --git a/external/bc-ur b/external/bc-ur
-new file mode 160000
-index 000000000..d82e7c753
+new file mode 120000
+index 000000000..5b1ae3743
 --- /dev/null
 +++ b/external/bc-ur
 @@ -0,0 +1 @@
-+Subproject commit d82e7c753e710b8000706dc3383b498438795208
++../../third_party/bc-ur
+\ No newline at end of file
 -- 
 2.51.0
 
