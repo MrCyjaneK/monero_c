@@ -4,7 +4,6 @@ Date: Tue, 7 Jul 2026 23:35:59 +0530
 Subject: [PATCH 05/16] polyseed
 
 ---
- .gitmodules                                 |   6 +
  CMakeLists.txt                              |   4 +-
  contrib/epee/include/epee/wipeable_string.h |   7 +
  contrib/epee/src/wipeable_string.cpp        |  10 ++
@@ -29,42 +28,19 @@ Subject: [PATCH 05/16] polyseed
  src/wallet/wallet2.cpp                      | 100 +++++++++--
  src/wallet/wallet2.h                        |  32 +++-
  24 files changed, 815 insertions(+), 19 deletions(-)
- create mode 160000 external/polyseed
- create mode 160000 external/utf8proc
+ create mode 120000 external/polyseed
+ create mode 120000 external/utf8proc
  create mode 100644 src/polyseed/CMakeLists.txt
  create mode 100644 src/polyseed/pbkdf2.c
  create mode 100644 src/polyseed/pbkdf2.h
  create mode 100644 src/polyseed/polyseed.cpp
  create mode 100644 src/polyseed/polyseed.hpp
 
-diff --git a/.gitmodules b/.gitmodules
-index d641e29da..4208d53af 100644
---- a/.gitmodules
-+++ b/.gitmodules
-@@ -44,3 +44,9 @@
- 	path = external/bc-ur
- 	url = https://github.com/MrCyjaneK/bc-ur
- 	branch = misc
-+[submodule "external/utf8proc"]
-+	path = external/utf8proc
-+	url = https://github.com/JuliaStrings/utf8proc.git
-+[submodule "external/polyseed"]
-+	path = external/polyseed
-+	url = https://github.com/Beldex-Coin/polyseed.git
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index 8212a6593..8573ec1e5 100755
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -293,6 +293,8 @@ if(NOT MANUAL_SUBMODULES)
-     check_submodule(external/trezor-common)
-     check_submodule(external/randomx)
-     check_submodule(external/loki-mq cppzmq)
-+    check_submodule(external/polyseed)
-+    check_submodule(external/utf8proc)
-     if(BUILD_TESTS)
-       check_submodule(external/googletest)
-       check_submodule(external/Catch2)
-@@ -351,7 +353,7 @@ endif()
+@@ -351,7 +351,7 @@ endif()
  
  include(cmake/check_for_std_filesystem.cmake)
  
@@ -151,19 +127,21 @@ index c5f3f46ce..7e1d62cd5 100755
  # not be reliable on older macos versions (like 10.12), so we use libuv on macos as well.
  if (WIN32 OR (APPLE AND NOT IOS))
 diff --git a/external/polyseed b/external/polyseed
-new file mode 160000
-index 000000000..f0b7e330a
+new file mode 120000
+index 000000000..61794bd8f
 --- /dev/null
 +++ b/external/polyseed
 @@ -0,0 +1 @@
-+Subproject commit f0b7e330a916bc0cafca24e589bfeb949f1b0a51
++../../third_party/beldex-polyseed
+\ No newline at end of file
 diff --git a/external/utf8proc b/external/utf8proc
-new file mode 160000
-index 000000000..74e0b22e8
+new file mode 120000
+index 000000000..8275f5fd6
 --- /dev/null
 +++ b/external/utf8proc
 @@ -0,0 +1 @@
-+Subproject commit 74e0b22e8fcd890eea578f3063c0531e6f6ec05d
++../../third_party/beldex-utf8proc
+\ No newline at end of file
 diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
 index ff74933f1..b83c11eb0 100755
 --- a/src/CMakeLists.txt

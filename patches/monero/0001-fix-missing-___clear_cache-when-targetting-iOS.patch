@@ -4,31 +4,51 @@ Date: Tue, 2 Apr 2024 16:51:56 +0200
 Subject: [PATCH 01/21] fix missing ___clear_cache when targetting iOS
 
 ---
- .gitmodules      | 3 ++-
- external/randomx | 2 +-
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ .gitmodules      |  3 ---
+ CMakeLists.txt   |  2 +-
+ external/randomx |  2 +-
+ 3 files changed, 2 insertions(+), 5 deletions(-)
 
 diff --git a/.gitmodules b/.gitmodules
-index 31c6921e5..1c28e307e 100644
+index 31c6921e5..6abd5818c 100644
 --- a/.gitmodules
 +++ b/.gitmodules
-@@ -6,7 +6,8 @@
+@@ -4,9 +4,6 @@
+ [submodule "external/trezor-common"]
+ 	path = external/trezor-common
  	url = https://github.com/trezor/trezor-common.git
- [submodule "external/randomx"]
- 	path = external/randomx
+-[submodule "external/randomx"]
+-	path = external/randomx
 -	url = https://github.com/tevador/RandomX
-+	url = https://github.com/MrCyjaneK/RandomX
-+	branch = cyjan-fix-ios-v2
  [submodule "external/supercop"]
  	path = external/supercop
  	url = https://github.com/monero-project/supercop
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -372,7 +372,7 @@ if(NOT MANUAL_SUBMODULES)
+     message(STATUS "Checking submodules")
+     check_submodule(external/rapidjson)
+     check_submodule(external/trezor-common)
+-    check_submodule(external/randomx)
++    # check_submodule(external/randomx)
+     check_submodule(external/supercop)
+   endif()
+ endif()
 diff --git a/external/randomx b/external/randomx
-index 12f2c2ffe..ab495666c 160000
+deleted file mode 160000
+index 12f2c2ffe..000000000
 --- a/external/randomx
-+++ b/external/randomx
-@@ -1 +1 @@
++++ /dev/null
+@@ -1 +0,0 @@
 -Subproject commit 12f2c2ffe2108d6cf54c391fee33c8bc3646cdab
-+Subproject commit ab495666ca1f77800bf90e6f16ecc8307abf0092
+diff --git a/external/randomx b/external/randomx
+new file mode 120000
+index 000000000..78c0a4ea7
+--- /dev/null
++++ b/external/randomx
+@@ -0,0 +1 @@
++../../third_party/randomx
+\ No newline at end of file
 -- 
 2.55.0
-

@@ -20,3 +20,31 @@
 	path = beldex
 	url = https://github.com/Beldex-Coin/beldex
 	branch = dev
+[submodule "third_party/randomx"]
+	path = third_party/randomx
+	url = https://github.com/MrCyjaneK/RandomX
+	branch = cyjan-fix-ios-v2
+[submodule "third_party/randomwow"]
+	path = third_party/randomwow
+	url = https://github.com/mrcyjanek/randomwow.git
+	branch = missing_builtin
+[submodule "third_party/bc-ur"]
+	path = third_party/bc-ur
+	url = https://github.com/MrCyjaneK/bc-ur
+	branch = misc
+[submodule "third_party/beldex-polyseed"]
+	path = third_party/beldex-polyseed
+	url = https://github.com/Beldex-Coin/polyseed.git
+	branch = beldex-seed-support
+[submodule "third_party/polyseed"]
+	path = third_party/polyseed
+	url = https://github.com/tevador/polyseed.git
+[submodule "third_party/utf8proc"]
+	path = third_party/utf8proc
+	url = https://github.com/JuliaStrings/utf8proc.git
+[submodule "third_party/beldex-utf8proc"]
+	path = third_party/beldex-utf8proc
+	url = https://github.com/JuliaStrings/utf8proc.git
+[submodule "third_party/zano-ui"]
+	path = third_party/zano-ui
+	url = https://github.com/hyle-team/zano_ui.git

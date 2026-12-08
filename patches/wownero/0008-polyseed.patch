@@ -5,7 +5,6 @@ Subject: [PATCH 08/16] polyseed
 
 Co-authored-by: Czarek Nakamoto <cyjan@mrcyjanek.net>
 ---
- .gitmodules                                   |   6 +
  CMakeLists.txt                                |   4 +-
  contrib/depends/hosts/darwin.mk               |   2 +
  contrib/depends/hosts/linux.mk                |   8 +-
@@ -34,7 +33,7 @@ Co-authored-by: Czarek Nakamoto <cyjan@mrcyjanek.net>
  src/wallet/api/wallet_manager.h               |  10 +
  src/wallet/wallet2.cpp                        |  99 ++++++++--
  src/wallet/wallet2.h                          |  30 ++-
- 29 files changed, 910 insertions(+), 23 deletions(-)
+ 28 files changed, 904 insertions(+), 23 deletions(-)
  create mode 100644 contrib/depends/packages/polyseed.mk
  create mode 100644 contrib/depends/patches/polyseed/0001-disable-soname.patch
  create mode 100644 contrib/depends/patches/polyseed/force-static-mingw.patch
@@ -44,35 +43,11 @@ Co-authored-by: Czarek Nakamoto <cyjan@mrcyjanek.net>
  create mode 100644 src/polyseed/polyseed.cpp
  create mode 100644 src/polyseed/polyseed.hpp
 
-diff --git a/.gitmodules b/.gitmodules
-index c1c0d385d..9edead0ee 100644
---- a/.gitmodules
-+++ b/.gitmodules
-@@ -19,3 +19,9 @@
- 	path = external/bc-ur
- 	url = https://github.com/MrCyjaneK/bc-ur
- 	branch = misc
-+[submodule "external/utf8proc"]
-+	path = external/utf8proc
-+	url = https://github.com/JuliaStrings/utf8proc.git
-+[submodule "external/polyseed"]
-+	path = external/polyseed
-+	url = https://github.com/tevador/polyseed.git
-\ No newline at end of file
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index 86af78f10..0007b5ea9 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -372,6 +372,8 @@ if(NOT MANUAL_SUBMODULES)
-     check_submodule(external/trezor-common)
-     check_submodule(external/randomwow)
-     check_submodule(external/supercop)
-+    check_submodule(external/polyseed)
-+    check_submodule(external/utf8proc)
-   endif()
- endif()
- 
-@@ -461,7 +463,7 @@ endif()
+@@ -461,7 +461,7 @@ endif()
  # elseif(CMAKE_SYSTEM_NAME MATCHES ".*BSDI.*")
  #   set(BSDI TRUE)
  
@@ -1443,19 +1418,21 @@ index e309cec5e..9c520fa99 100644
      std::vector<crypto::public_key> m_multisig_signers;
 
 diff --git a/external/polyseed b/external/polyseed
-new file mode 160000
-index 000000000..bd79f5014
+new file mode 120000
+index 000000000..70201f99d
 --- /dev/null
 +++ b/external/polyseed
 @@ -0,0 +1 @@
-+Subproject commit bd79f5014c331273357277ed8a3d756fb61b9fa1
++../../third_party/polyseed
+\ No newline at end of file
 diff --git a/external/utf8proc b/external/utf8proc
-new file mode 160000
-index 000000000..3de4596fb
+new file mode 120000
+index 000000000..00f5cca68
 --- /dev/null
 +++ b/external/utf8proc
 @@ -0,0 +1 @@
-+Subproject commit 3de4596fbe28956855df2ecb3c11c0bbc3535838
++../../third_party/utf8proc
+\ No newline at end of file
 -- 
 2.51.0
 

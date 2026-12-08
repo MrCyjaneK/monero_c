@@ -85,13 +85,35 @@ index bb21ae99..ced01092 100644
  				{
  					continue;
  				}
+diff --git a/.gitmodules b/.gitmodules
+--- a/.gitmodules
++++ b/.gitmodules
+@@ -1,10 +1,6 @@
+ [submodule "contrib/miniupnp"]
+ 	path = contrib/miniupnp
+ 	url = https://github.com/miniupnp/miniupnp
+-[submodule "src/gui/qt-daemon/layout"]
+-	path = src/gui/qt-daemon/layout
+-	url = https://github.com/hyle-team/zano_ui.git
+-	branch = main
+ [submodule "contrib/jwt-cpp"]
+ 	path = contrib/jwt-cpp
+ 	url = https://github.com/Thalhammer/jwt-cpp.git
 diff --git a/src/gui/qt-daemon/layout b/src/gui/qt-daemon/layout
-index 52b429c6..7f7128e8 160000
+deleted file mode 160000
+index 52b429c6..000000000
 --- a/src/gui/qt-daemon/layout
-+++ b/src/gui/qt-daemon/layout
-@@ -1 +1 @@
++++ /dev/null
+@@ -1 +0,0 @@
 -Subproject commit 52b429c6f0b40979e543bc57ab911d220b07b83d
-+Subproject commit 7f7128e8c3d5c04d801a327a7228abcc9aba85cd
+diff --git a/src/gui/qt-daemon/layout b/src/gui/qt-daemon/layout
+new file mode 120000
+index 000000000..99db55e22
+--- /dev/null
++++ b/src/gui/qt-daemon/layout
+@@ -0,0 +1 @@
++../../../../third_party/zano-ui
+\ No newline at end of file
 -- 
 2.54.0 (Apple Git-156)
 
