@@ -292,7 +292,7 @@ index 92c8b0274..22f9d7b7c 100644
  uint64_t WalletImpl::blockChainHeight() const
  {
      if(m_wallet->light_wallet()) {
-@@ -1219,6 +1238,61 @@ UnsignedTransaction *WalletImpl::loadUnsignedTx(const std::string &unsigned_file
+@@ -1219,6 +1238,68 @@ UnsignedTransaction *WalletImpl::loadUnsignedTx(const std::string &unsigned_file
    return transaction;
  }
  
@@ -331,7 +331,14 @@ index 92c8b0274..22f9d7b7c 100644
 +    auto cbor = decoder.result_ur().cbor();
 +    auto i = cbor.begin();
 +    auto end = cbor.end();
-+    ur::CborLite::decodeBytes(i, end, data);
++    try {
++        ur::CborLite::decodeBytes(i, end, data);
++    } catch (const std::exception &e) {
++        setStatusError(std::string(tr("Failed to load unsigned transactions: ")) + e.what());
++        transaction->m_status = UnsignedTransaction::Status::Status_Error;
++        transaction->m_errorString = errorString();
++        return transaction;
++    }
 +
 +    if (checkBackgroundSync("cannot load tx") || !m_wallet->parse_unsigned_tx_from_str(data, transaction->m_unsigned_tx_set)){
 +        setStatusError(tr("Failed to load unsigned transactions"));
@@ -354,7 +361,7 @@ index 92c8b0274..22f9d7b7c 100644
  bool WalletImpl::submitTransaction(const string &fileName) {
    clearStatus();
    if (checkBackgroundSync("cannot submit tx"))
-@@ -1239,6 +1313,61 @@ bool WalletImpl::submitTransaction(const string &fileName) {
+@@ -1239,6 +1320,66 @@ bool WalletImpl::submitTransaction(const string &fileName) {
    return true;
  }
  
@@ -388,7 +395,12 @@ index 92c8b0274..22f9d7b7c 100644
 +    auto cbor = decoder.result_ur().cbor();
 +    auto i = cbor.begin();
 +    auto end = cbor.end();
-+    ur::CborLite::decodeBytes(i, end, data);
++    try {
++        ur::CborLite::decodeBytes(i, end, data);
++    } catch (const std::exception &e) {
++        setStatusError(std::string(tr("Failed to load transaction: ")) + e.what());
++        return false;
++    }
 +    if (checkBackgroundSync("cannot submit tx"))
 +        return false;
 +    std::unique_ptr<PendingTransactionImpl> transaction(new PendingTransactionImpl(*this));
@@ -416,7 +428,7 @@ index 92c8b0274..22f9d7b7c 100644
  bool WalletImpl::exportKeyImages(const string &filename, bool all)
  {
    if (m_wallet->watch_only())
-@@ -1266,6 +1395,39 @@ bool WalletImpl::exportKeyImages(const string &filename, bool all)
+@@ -1266,6 +1407,39 @@ bool WalletImpl::exportKeyImages(const string &filename, bool all)
    return true;
  }
  
@@ -456,7 +468,7 @@ index 92c8b0274..22f9d7b7c 100644
  bool WalletImpl::importKeyImages(const string &filename)
  {
    if (checkBackgroundSync("cannot import key images"))
-@@ -1291,6 +1453,62 @@ bool WalletImpl::importKeyImages(const string &filename)
+@@ -1291,6 +1465,62 @@ bool WalletImpl::importKeyImages(const string &filename)
    return true;
  }
  
@@ -519,7 +531,7 @@ index 92c8b0274..22f9d7b7c 100644
  bool WalletImpl::exportOutputs(const string &filename, bool all)
  {
      if (checkBackgroundSync("cannot export outputs"))
-@@ -1323,6 +1541,40 @@ bool WalletImpl::exportOutputs(const string &filename, bool all)
+@@ -1323,6 +1553,40 @@ bool WalletImpl::exportOutputs(const string &filename, bool all)
      return true;
  }
  
@@ -560,7 +572,7 @@ index 92c8b0274..22f9d7b7c 100644
  bool WalletImpl::importOutputs(const string &filename)
  {
      if (checkBackgroundSync("cannot import outputs"))
-@@ -1357,6 +1609,61 @@ bool WalletImpl::importOutputs(const string &filename)
+@@ -1357,6 +1621,61 @@ bool WalletImpl::importOutputs(const string &filename)
      return true;
  }
  
