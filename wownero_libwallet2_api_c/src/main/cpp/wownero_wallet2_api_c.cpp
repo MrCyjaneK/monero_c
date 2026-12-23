@@ -1464,7 +1464,7 @@ const char* WOWNERO_Wallet_keyValid_error(const char* secret_key_string, const c
 }
 const char* WOWNERO_Wallet_paymentIdFromAddress(const char* strarg, int nettype) {
     DEBUG_START()
-    std::string str = Monero::Wallet::paymentIdFromAddress(std::string(strarg), nettype);
+    std::string str = Monero::Wallet::paymentIdFromAddress(std::string(strarg), static_cast<Monero::NetworkType>(nettype));
     const std::string::size_type size = str.size();
     char *buffer = new char[size + 1];   //we need extra char for NUL
     memcpy(buffer, str.c_str(), size + 1);
