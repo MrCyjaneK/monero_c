@@ -1395,7 +1395,7 @@ const char* MONERO_Wallet_keyValid_error(const char* secret_key_string, const ch
 }
 const char* MONERO_Wallet_paymentIdFromAddress(const char* strarg, int nettype) {
     DEBUG_START()
-    std::string str = Monero::Wallet::paymentIdFromAddress(std::string(strarg), nettype);
+    std::string str = Monero::Wallet::paymentIdFromAddress(std::string(strarg), static_cast<Monero::NetworkType>(nettype));
     return strdup(str.c_str());
     DEBUG_END()
 }
