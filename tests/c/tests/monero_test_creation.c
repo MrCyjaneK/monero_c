@@ -16,6 +16,20 @@ int monero_test_creation_legacy() {
         printf("wallet creation failed: %s\n", error);
         exit(1);
     }
+
+    // A failed draft still owns a pending transaction. Release it before closing
+    // the wallet, without connecting to a daemon or trying to commit anything.
+    void* pending = MONERO_Wallet_createTransaction(
+        wallet_ptr, "invalid", "", 1, 0, MONERO_Priority_Low, 0, "", ",");
+    if (!pending || MONERO_PendingTransaction_status(pending) == MONERO_PendingTransactionStatus_Ok) {
+        fprintf(stderr, "expected a failed pending transaction\n");
+        exit(1);
+    }
+    MONERO_Wallet_disposeTransaction(wallet_ptr, pending);
+    if (!MONERO_WalletManager_closeWallet(wm_ptr, wallet_ptr, false)) {
+        fprintf(stderr, "failed to close wallet after disposing transaction\n");
+        exit(1);
+    }
     printf("OK\n");
     return 0;
 }
