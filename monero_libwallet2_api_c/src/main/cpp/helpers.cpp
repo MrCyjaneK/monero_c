@@ -93,6 +93,10 @@ const char* vectorToString(const std::vector<std::string>& vec, const std::strin
 }
 
 const char* vectorToString(const std::vector<uint32_t>& vec, const std::string separator) {
+    if (vec.empty()) {
+        return strdup("");
+    }
+
     // Calculate the size needed for the result string
     size_t size = 0;
     for (size_t i = 0; i < vec.size(); ++i) {
@@ -128,6 +132,10 @@ const char* vectorToString(const std::vector<uint32_t>& vec, const std::string s
 }
 
 const char* vectorToString(const std::vector<uint64_t>& vec, const std::string separator) {
+    if (vec.empty()) {
+        return strdup("");
+    }
+
     // Calculate the size needed for the result string
     size_t size = 0;
     for (size_t i = 0; i < vec.size(); ++i) {
@@ -165,7 +173,7 @@ const char* vectorToString(const std::vector<uint64_t>& vec, const std::string s
 const char* vectorToString(const std::vector<std::set<uint32_t>>& vec, const std::string separator) {
     // Check if the vector is empty
     if (vec.empty()) {
-        return "";
+        return strdup("");
     }
 
     // Use a stringstream to concatenate sets with commas and individual elements with spaces
