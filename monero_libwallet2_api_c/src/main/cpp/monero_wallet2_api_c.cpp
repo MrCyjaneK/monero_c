@@ -199,6 +199,12 @@ const int MONERO_UnsignedTransactionStatus_Ok = 0;
 const int MONERO_UnsignedTransactionStatus_Error = 1;
 const int MONERO_UnsignedTransactionStatus_Critical = 2;
 
+void MONERO_UnsignedTransaction_dispose(void* unsignedTx_ptr) {
+    DEBUG_START()
+    Monero::UnsignedTransaction *unsignedTx = reinterpret_cast<Monero::UnsignedTransaction*>(unsignedTx_ptr);
+    delete unsignedTx;
+    DEBUG_END()
+}
 int MONERO_UnsignedTransaction_status(void* unsignedTx_ptr) {
     DEBUG_START()
     Monero::UnsignedTransaction *unsignedTx = reinterpret_cast<Monero::UnsignedTransaction*>(unsignedTx_ptr);

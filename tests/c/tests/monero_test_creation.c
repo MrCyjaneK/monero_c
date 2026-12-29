@@ -44,6 +44,21 @@ int monero_test_creation_polyseed() {
         printf("wallet creation failed: %s\n", error);
         exit(1);
     }
+
+    // Loading a file that does not exist still returns an unsigned transaction,
+    // in the error state. The caller owns it: dispose of it before closing the wallet.
+    char* missing = u_cat(dir, "/missing_unsigned_tx");
+    void* unsigned_tx = MONERO_Wallet_loadUnsignedTx(wallet_ptr, missing);
+    if (!unsigned_tx || MONERO_UnsignedTransaction_status(unsigned_tx) == MONERO_UnsignedTransactionStatus_Ok) {
+        fprintf(stderr, "expected a failed unsigned transaction\n");
+        exit(1);
+    }
+    MONERO_UnsignedTransaction_dispose(unsigned_tx);
+    MONERO_UnsignedTransaction_dispose(NULL);
+    if (!MONERO_WalletManager_closeWallet(wm_ptr, wallet_ptr, false)) {
+        fprintf(stderr, "failed to close wallet after disposing unsigned transaction\n");
+        exit(1);
+    }
     printf("OK\n");
     return 0;
 }
