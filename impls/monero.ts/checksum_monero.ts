@@ -1,5 +1,5 @@
 export const moneroChecksum = {
-    wallet2_api_c_h_sha256: "f1f24af3a9ae7e136c67fbbeffb1af0f7a3dd6cb70a7c43d5bd36a60fdb4a64f",
-    wallet2_api_c_cpp_sha256: "39845ab1f0a09b7b91c321b4e3677584314041e8a428d3be645a09ca865a7661-22578c3f7d7b4b6dd85ff7daa42a827d97cc53d0",
-    wallet2_api_c_exp_sha256: "0b4c4b51dd956cbc035dababe423b787add156e8f7d0174445d9e2d4cdbac01e",
+    wallet2_api_c_h_sha256: "ad30214db3850f6e40557bc6626bb440d8fb888b09acb1527466f575750b08ad",
+    wallet2_api_c_cpp_sha256: "02169a448e6bf55203ce4094139f48dfda8039b7d315f11fc43d7198eb592499-22578c3f7d7b4b6dd85ff7daa42a827d97cc53d0",
+    wallet2_api_c_exp_sha256: "8e18c875f10f64a91ef6abb61f6fddb098a141c786adfc7c1ce77d43c9d04281",
 }
