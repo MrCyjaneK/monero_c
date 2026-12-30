@@ -293,6 +293,21 @@ class MoneroC {
           ffi.Pointer<ffi.Char> Function(
               ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Char>)>();
 
+  void MONERO_UnsignedTransaction_dispose(
+    ffi.Pointer<ffi.Void> unsignedTx_ptr,
+  ) {
+    return _MONERO_UnsignedTransaction_dispose(
+      unsignedTx_ptr,
+    );
+  }
+
+  late final _MONERO_UnsignedTransaction_disposePtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'MONERO_UnsignedTransaction_dispose');
+  late final _MONERO_UnsignedTransaction_dispose =
+      _MONERO_UnsignedTransaction_disposePtr.asFunction<
+          void Function(ffi.Pointer<ffi.Void>)>();
+
   int MONERO_UnsignedTransaction_status(
     ffi.Pointer<ffi.Void> unsignedTx_ptr,
   ) {

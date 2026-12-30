@@ -122,6 +122,10 @@ extern ADDAPI const int MONERO_UnsignedTransactionStatus_Error;
 extern ADDAPI const int MONERO_UnsignedTransactionStatus_Critical;
 //     };
 //     virtual ~UnsignedTransaction() = 0;
+// Dispose of each unsigned transaction returned by MONERO_Wallet_loadUnsignedTx or
+// MONERO_Wallet_loadUnsignedTxUR exactly once, before closing its owning wallet.
+// This includes transactions with errors. NULL is ignored. Do not pass it to MONERO_free.
+extern ADDAPI void MONERO_UnsignedTransaction_dispose(void* unsignedTx_ptr);
 //     virtual int status() const = 0;
 extern ADDAPI int MONERO_UnsignedTransaction_status(void* unsignedTx_ptr);
 //     virtual std::string errorString() const = 0;
