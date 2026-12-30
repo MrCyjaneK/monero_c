@@ -5,7 +5,6 @@ Subject: [PATCH 07/21] polyseed
 
 Co-authored-by: Czarek Nakamoto <cyjan@mrcyjanek.net>
 ---
- .gitmodules                            |   6 +
  CMakeLists.txt                         |   4 +-
  contrib/epee/include/wipeable_string.h |   7 +
  contrib/epee/src/wipeable_string.cpp   |  10 ++
@@ -29,46 +28,20 @@ Co-authored-by: Czarek Nakamoto <cyjan@mrcyjanek.net>
  src/wallet/api/wallet_manager.h        |  10 ++
  src/wallet/wallet2.cpp                 | 100 ++++++++++++--
  src/wallet/wallet2.h                   |  30 +++-
- 24 files changed, 805 insertions(+), 18 deletions(-)
- create mode 160000 external/polyseed
- create mode 160000 external/utf8proc
+ 23 files changed, 799 insertions(+), 18 deletions(-)
+ create mode 120000 external/polyseed
+ create mode 120000 external/utf8proc
  create mode 100644 src/polyseed/CMakeLists.txt
  create mode 100644 src/polyseed/pbkdf2.c
  create mode 100644 src/polyseed/pbkdf2.h
  create mode 100644 src/polyseed/polyseed.cpp
  create mode 100644 src/polyseed/polyseed.hpp
 
-diff --git a/.gitmodules b/.gitmodules
-index 120d63c6a..a2e4a7225 100644
---- a/.gitmodules
-+++ b/.gitmodules
-@@ -8,6 +8,12 @@
- 	path = external/randomx
- 	url = https://github.com/MrCyjaneK/RandomX
- 	branch = cyjan-fix-ios-v2
-+[submodule "external/utf8proc"]
-+	path = external/utf8proc
-+	url = https://github.com/JuliaStrings/utf8proc.git
-+[submodule "external/polyseed"]
-+	path = external/polyseed
-+	url = https://github.com/tevador/polyseed.git
- [submodule "external/supercop"]
- 	path = external/supercop
- 	url = https://github.com/monero-project/supercop
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index ea76de394..d9225f128 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -375,6 +375,8 @@ if(NOT MANUAL_SUBMODULES)
-     check_submodule(external/trezor-common)
-     check_submodule(external/randomx)
-     check_submodule(external/supercop)
-+    check_submodule(external/polyseed)
-+    check_submodule(external/utf8proc)
-   endif()
- endif()
- 
-@@ -463,7 +465,7 @@ endif()
+@@ -463,7 +463,7 @@ endif()
  # elseif(CMAKE_SYSTEM_NAME MATCHES ".*BSDI.*")
  #   set(BSDI TRUE)
  
@@ -134,19 +107,21 @@ index bcdb03b7a..30a8452bd 100644
  add_subdirectory(bc-ur)
  add_subdirectory(randomx EXCLUDE_FROM_ALL)
 diff --git a/external/polyseed b/external/polyseed
-new file mode 160000
-index 000000000..bd79f5014
+new file mode 120000
+index 000000000..70201f99d
 --- /dev/null
 +++ b/external/polyseed
 @@ -0,0 +1 @@
-+Subproject commit bd79f5014c331273357277ed8a3d756fb61b9fa1
++../../third_party/polyseed
+\ No newline at end of file
 diff --git a/external/utf8proc b/external/utf8proc
-new file mode 160000
-index 000000000..3de4596fb
+new file mode 120000
+index 000000000..00f5cca68
 --- /dev/null
 +++ b/external/utf8proc
 @@ -0,0 +1 @@
-+Subproject commit 3de4596fbe28956855df2ecb3c11c0bbc3535838
++../../third_party/utf8proc
+\ No newline at end of file
 diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
 index 95d24b0de..2527cfb48 100644
 --- a/src/CMakeLists.txt
