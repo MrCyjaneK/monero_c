@@ -3623,6 +3623,24 @@ class MoneroC {
       _MONERO_Wallet_submitTransactionHexPtr.asFunction<
           bool Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Char>)>();
 
+  void MONERO_Wallet_disposeTransaction(
+    ffi.Pointer<ffi.Void> wallet_ptr,
+    ffi.Pointer<ffi.Void> pending_transaction_ptr,
+  ) {
+    return _MONERO_Wallet_disposeTransaction(
+      wallet_ptr,
+      pending_transaction_ptr,
+    );
+  }
+
+  late final _MONERO_Wallet_disposeTransactionPtr = _lookup<
+      ffi.NativeFunction<
+          ffi.Void Function(ffi.Pointer<ffi.Void>,
+              ffi.Pointer<ffi.Void>)>>('MONERO_Wallet_disposeTransaction');
+  late final _MONERO_Wallet_disposeTransaction =
+      _MONERO_Wallet_disposeTransactionPtr.asFunction<
+          void Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Void>)>();
+
   bool MONERO_Wallet_hasUnknownKeyImages(
     ffi.Pointer<ffi.Void> wallet_ptr,
   ) {
